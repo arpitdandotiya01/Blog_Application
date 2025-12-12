@@ -1,0 +1,28 @@
+<article>
+    <h2><%= @post.title %></h2>
+    <p><% simple_format(@post.body) %></p>
+    
+    <p>
+        <%= link_to "Back to posts", posts_path %> |
+        <%= link_to "Edit", edit_post_path(@post) %> |
+        <%= link_to "Delete", post_path(@post) %> |
+    </p>
+
+    <hr>
+
+    <section id="comments">
+        <h2>Comments</h2>
+        <div id="comment-form">
+            <%=render "comments/form", post: @post, comment: @comment %>
+        </div>
+        <hr>
+
+        <div id="comment-list">
+            <% if @comments.any? %>
+                <%= render @comments %>
+            <% else %>
+                <p>No comments yet</p>
+            <% end %>
+        </div>
+    </section>
+</article>

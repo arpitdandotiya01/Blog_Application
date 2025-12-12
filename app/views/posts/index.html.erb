@@ -1,0 +1,7 @@
+<h1>All Posts</h1>
+
+<% if @posts.any? %>
+  <%= render @posts %>
+<% else %>
+  <p>No posts available. <%= link_to "Create a new post", new_post_path %></p>
+<% end %>
